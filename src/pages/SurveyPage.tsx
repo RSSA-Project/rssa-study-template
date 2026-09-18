@@ -62,9 +62,10 @@ const SurveyPage: React.FC = () => {
 
 	useEffect(() => {
 		return () => {
-			resetNextButton();
+            resetNextButton();
+			setIsStepComplete(false);
 		};
-	}, [resetNextButton]);
+	}, [resetNextButton, setIsStepComplete]);
 
 	useEffect(() => {
 		if (!surveyPageWrapper) return;

@@ -67,9 +67,7 @@ const MovieRatingPage: React.FC<MovieRatingPageProps> = ({ minRatingCount = 10, 
 
 	const ratedCount = ratedMovies?.length ?? 0;
 
-	useEffect(() => {
-		if (ratedCount >= minRatingCount) setIsStepComplete(true);
-	}, [ratedCount, minRatingCount, setIsStepComplete]);
+	useEffect(() => setIsStepComplete(ratedCount >= minRatingCount), [ratedCount, minRatingCount, setIsStepComplete]);
 
 	return (
 		<div className="text-gray-900 my-3 max-w-300 min-w-max">
