@@ -61,7 +61,7 @@ const WelcomePage: React.FC<WelcomePageProps> = ({
 	});
 
 	return (
-		<div className="justify-items-center">
+		<div>
 			<Header title={title} content={subtitle} />
 			<ContinueFormModal
 				isOpen={showCodeForm}
@@ -71,7 +71,9 @@ const WelcomePage: React.FC<WelcomePageProps> = ({
 				isSubmitting={resumeMutation.isPending}
 				submitButtonText="Submit"
 			/>
-			<div className="m-3 p-5 text-left rounded-3">{ContentComponent ? <ContentComponent /> : children}</div>
+			<div className="m-3 p-5 text-left rounded-3 w-full max-w-screen-xl mx-auto">
+				{ContentComponent ? <ContentComponent /> : children}
+			</div>
 			<WelcomeFooter
 				onStudyStart={onStudyStart || (() => {})}
 				onStudyContinue={setShowCodeForm}

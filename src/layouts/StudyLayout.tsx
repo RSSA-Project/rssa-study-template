@@ -85,7 +85,7 @@ const StudyLayoutContent: React.FC<StudyLayoutProps> = ({ stepApiData }) => {
 		);
 
 	return (
-		<div className="justify-items-center">
+		<div>
 			<Header
 				title={stepApiData?.title || stepApiData?.name || 'Step missing title.'}
 				content={
@@ -94,9 +94,9 @@ const StudyLayoutContent: React.FC<StudyLayoutProps> = ({ stepApiData }) => {
 					'Step is missing description or instructions.'
 				}
 			/>
-			<div className="px-2 rounded-md mb-24 max-w-300">
+			<div className="px-2 rounded-md mb-24 w-full max-w-screen-xl mx-auto">
 				<Outlet context={outletContextValue} />
-				<nav className="p-4 bg-gray-200 flex justify-end mt-3 max-w-300">
+				<nav className="p-4 bg-gray-200 mt-3 max-w-screen-xl mx-auto flex justify-end">
 					{stepApiData?.next && (
 						<NextButton
 							handleClick={buttonControl.action}
