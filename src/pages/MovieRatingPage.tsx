@@ -70,7 +70,7 @@ const MovieRatingPage: React.FC<MovieRatingPageProps> = ({ minRatingCount = 10, 
 	useEffect(() => setIsStepComplete(ratedCount >= minRatingCount), [ratedCount, minRatingCount, setIsStepComplete]);
 
 	return (
-		<div className="text-gray-900 my-3 max-w-300 min-w-max">
+		<div className="text-gray-900 my-3 max-w-screen-xl mx-auto">
 			<div className="w-fit mx-auto justify-between p-3 bg-gray-300 rounded-3">
 				<PaginatedResourceViewer<MovieDetails> apiResourceTag="movies" limit={itemsPerPage}>
 					{(movies, _, handleItemClick) => (
