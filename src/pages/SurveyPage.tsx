@@ -34,7 +34,7 @@ const SurveyPage: React.FC = () => {
 		} else if (studyStep.root_page_info && studyStep.root_page_info.data) {
 			setCurrentPageId(studyStep.root_page_info.data.id);
 		}
-	}, [studyStep.survey_api_root, studyStep.root_page_info]);
+	}, [studyStep.id, studyStep.survey_api_root, studyStep.root_page_info]);
 
 	const { data: surveyPageWrapper, isFetching } = useQuery({
 		queryKey: ['surveyPage', currentPageId],
@@ -62,7 +62,7 @@ const SurveyPage: React.FC = () => {
 
 	useEffect(() => {
 		return () => {
-            resetNextButton();
+			resetNextButton();
 			setIsStepComplete(false);
 		};
 	}, [resetNextButton, setIsStepComplete]);
@@ -84,12 +84,8 @@ const SurveyPage: React.FC = () => {
 				isDisabled: !isPageComplete,
 			});
 		} else {
-			if (isPageComplete) {
-				resetNextButton();
-				setIsStepComplete(true);
-			} else {
-				setIsStepComplete(false);
-			}
+			resetNextButton();
+			setIsStepComplete(isPageComplete);
 		}
 	}, [isPageComplete, setButtonControl, resetNextButton, surveyPageWrapper, setIsStepComplete, isFetching]);
 	if (!surveyPageWrapper) {

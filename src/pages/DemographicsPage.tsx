@@ -117,7 +117,7 @@ const DemographicsPage: React.FC<DemographicsPageProps> = ({
 		if (stateRegionState) setRegion(stateRegionState);
 	}, [stateRegionState]);
 
-	useEffect(() => setRegion(null), [country]);
+	// useEffect(() => setRegion(null), [country]);
 
 	const upsertMutation = useMutation({
 		mutationKey: ['Demographics'],
@@ -172,7 +172,7 @@ const DemographicsPage: React.FC<DemographicsPageProps> = ({
 			isRegionValid &&
 			isUrbanicityValid;
 
-		setIsStepComplete(isFormValid);
+		setIsStepComplete(isFormValid && !upsertMutation.isPending);
 	}, [
 		age,
 		gender,
@@ -190,6 +190,7 @@ const DemographicsPage: React.FC<DemographicsPageProps> = ({
 		iCountry,
 		iStateRegion,
 		iUrbanicity,
+		upsertMutation.isPending,
 		setIsStepComplete,
 	]);
 
@@ -271,8 +272,10 @@ const DemographicsPage: React.FC<DemographicsPageProps> = ({
 							<Select
 								placeholder="Please choose an option"
 								onChange={(val) => {
-									setCountry(val as string);
-									upsertMutation.mutate({ country: val as string });
+									const nextCountry = val as string;
+									setCountry(nextCountry);
+									setRegion(null);
+									upsertMutation.mutate({ country: nextCountry, state_region: undefined });
 								}}
 								value={country}
 							>

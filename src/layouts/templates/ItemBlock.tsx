@@ -6,7 +6,6 @@ import DOMPurify from 'dompurify';
 import parse from 'html-react-parser';
 import { useEffect, useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { useDebounce } from '../../hooks/useDebounce';
 import type { SurveyItemResponse } from '../../types/rssa.types';
 import type { ItemBlockProps, StudyLayoutContextType } from '../../types/study.types';
 
@@ -47,6 +46,8 @@ const ItemBlock: React.FC<ItemBlockProps> = ({
 	const [selectedValue, setSelectedValue] = useState<string>(initialSelection);
 	const [previousValue, setPreviousValue] = useState<string>(initialSelection);
 	const { studyApi } = useStudy();
+	const queryClient = useQueryClient();
+
 	useEffect(() => {
 		if (initialResponse) {
 			setSelectedValue(initialResponse.survey_scale_level_id || '');
@@ -54,12 +55,11 @@ const ItemBlock: React.FC<ItemBlockProps> = ({
 			if (initialResponse.survey_scale_level_id) onSelected(item.id);
 		}
 	}, [initialResponse, item.id, onSelected]);
+
 	const scaleLevelsSorted = useMemo(() => {
-		return scaleLevels.sort((a, b) => a.order_position - b.order_position);
+		return [...scaleLevels].sort((a, b) => a.order_position - b.order_position);
 	}, [scaleLevels]);
 
-	const debouncedValue = useDebounce(selectedValue, 500);
-	const queryClient = useQueryClient();
 	const responseUpsertMutation = useMutation({
 		mutationKey: ['currentPageResponses', pageId],
 		mutationFn: async (newScaleLevel: string): Promise<MutationResult> => {
@@ -140,13 +140,6 @@ const ItemBlock: React.FC<ItemBlockProps> = ({
 		},
 	});
 
-	useEffect(() => {
-		if (debouncedValue !== '' && debouncedValue !== previousValue) {
-			responseUpsertMutation.mutateAsync(debouncedValue);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [debouncedValue, responseUpsertMutation.mutateAsync, previousValue]);
-
 	const parseHTML = (htmlstr: string) => {
 		const clean = DOMPurify.sanitize(htmlstr);
 		const parsed = parse(clean);
@@ -154,8 +147,10 @@ const ItemBlock: React.FC<ItemBlockProps> = ({
 	};
 
 	const handleRadioChange = (value: string) => {
+		if (value === selectedValue) return;
 		setPreviousValue(selectedValue);
 		setSelectedValue(value);
+		responseUpsertMutation.mutate(value);
 	};
 
 	return (

@@ -88,11 +88,22 @@ const ConsentPage: React.FC<ConsentPageProps> = ({
 
 	const handleConsent = useCallback(async () => {
 		if (!studyStep) return;
+		const rawMeta = participantParams['sourceMeta'];
+		let parsedMeta: ParticipantSourceMeta | undefined;
+		if (typeof rawMeta === 'string') {
+			try {
+				parsedMeta = JSON.parse(rawMeta);
+			} catch {
+				parsedMeta = undefined;
+			}
+		} else {
+			parsedMeta = rawMeta;
+		}
 		consentMutation.mutate({
 			participant_type_key: participantParams['participantTypeKey'],
 			external_id: participantParams['externalId'],
-			current_step_id: studyStep?.id,
-			source_meta: participantParams['sourceMeta'],
+			current_step_id: studyStep.id,
+			source_meta: parsedMeta,
 		});
 	}, [studyStep, consentMutation, participantParams]);
 
