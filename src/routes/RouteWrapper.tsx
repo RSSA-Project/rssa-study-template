@@ -1,10 +1,10 @@
 import {
-    ApiError,
-    TelemetryProvider,
-    useParticipant,
-    useStudy,
-    useStudyConfig,
-    type StudyStepConfig,
+	ApiError,
+	TelemetryProvider,
+	useParticipant,
+	useStudy,
+	useStudyConfig,
+	type StudyStepConfig,
 } from '@rssa-project/api';
 import { useIsRestoring, useQueryClient } from '@tanstack/react-query';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -150,7 +150,9 @@ const RouteWrapper: React.FC<RouteWrapperProps> = ({ componentMap, WelcomePage }
 		const normalizedCurrent = normalizePath(location.pathname);
 		if (normalizedCurrent === '/') {
 			if (!hasValidJwt) {
-				queryClient.clear();
+				queryClient.removeQueries({
+					predicate: (query) => query.queryKey[0] !== 'studyConfig',
+				});
 				setCurrentStepData(undefined);
 			}
 			return;
