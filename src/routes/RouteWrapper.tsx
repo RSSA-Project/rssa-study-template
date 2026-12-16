@@ -1,10 +1,10 @@
 import {
-	ApiError,
-	TelemetryProvider,
-	useParticipant,
-	useStudy,
-	useStudyConfig,
-	type StudyStepConfig,
+    ApiError,
+    TelemetryProvider,
+    useParticipant,
+    useStudy,
+    useStudyConfig,
+    type StudyStepConfig,
 } from '@rssa-project/api';
 import { useIsRestoring, useQueryClient } from '@tanstack/react-query';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -120,9 +120,11 @@ const RouteWrapper: React.FC<RouteWrapperProps> = ({ componentMap, WelcomePage }
 			) {
 				inFlightStepIdRef.current = stepFromConfig.step_id;
 				try {
-					const response = await studyApi.get<NavigationWrapper<StudyStep>>(
-						`steps/${stepFromConfig.step_id}`
-					);
+					const endpoint =
+						isConsentStep && !hasValidJwt
+							? `studies/${configData.study_id}/steps/first`
+							: `steps/${stepFromConfig.step_id}`;
+					const response = await studyApi.get<NavigationWrapper<StudyStep>>(endpoint);
 					const stepData = response.data || response;
 
 					if (response.next_path) {
